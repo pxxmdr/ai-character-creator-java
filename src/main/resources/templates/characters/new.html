@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="#{title.new}">Novo Personagem</title>
+</head>
+<body>
+<h1 th:text="#{title.new}">Novo Personagem</h1>
+<p>Locale atual: <b th:text="${#locale}">?</b></p>
+
+
+<form th:action="@{/characters}" th:object="${characterForm}" method="post">
+    <div>
+        <label for="name" th:text="#{field.name}">Name</label>
+        <input id="name" type="text" th:field="*{name}"/>
+        <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Erro</div>
+    </div>
+
+    <div>
+        <label for="species" th:text="#{field.species}">Species</label>
+        <select id="species" th:field="*{species}">
+            <option th:text="#{select.placeholder}" value=""></option>
+            <option th:each="s : ${speciesValues}" th:value="${s}" th:text="${s}"></option>
+        </select>
+        <div th:if="${#fields.hasErrors('species')}" th:errors="*{species}">Erro</div>
+    </div>
+
+    <div>
+        <label for="startingLevel" th:text="#{field.startingLevel}">Starting Level</label>
+        <input id="startingLevel" type="number" min="1" max="100" th:field="*{startingLevel}"/>
+        <div th:if="${#fields.hasErrors('startingLevel')}" th:errors="*{startingLevel}">Erro</div>
+    </div>
+
+    <div>
+        <label for="specialAbility" th:text="#{field.specialAbility}">Special Ability</label>
+        <input id="specialAbility" type="text" th:field="*{specialAbility}"/>
+        <div th:if="${#fields.hasErrors('specialAbility')}" th:errors="*{specialAbility}">Erro</div>
+    </div>
+
+    <div>
+        <label for="bio" th:text="#{field.bio}">Bio</label>
+        <textarea id="bio" rows="4" th:field="*{bio}"></textarea>
+        <div th:if="${#fields.hasErrors('bio')}" th:errors="*{bio}">Erro</div>
+    </div>
+
+    <div>
+        <label for="creationDate" th:text="#{field.creationDate}">Creation Date</label>
+        <input id="creationDate" type="date" th:field="*{creationDate}"/>
+        <div th:if="${#fields.hasErrors('creationDate')}" th:errors="*{creationDate}">Erro</div>
+    </div>
+
+    <button type="submit" th:text="#{btn.save}">Salvar</button>
+    <a th:href="@{/characters}" th:text="#{btn.list}">Listar</a>
+    <div>
+        <!-- links de idioma -->
+        <a th:href="@{'/characters/new?(lang=pt)'}">PT</a> |
+        <a th:href="@{'/characters/new?(lang=en)'}">EN</a> |
+        <a th:href="@{'/characters/new?(lang=es)'}">ES</a>
+    </div>
+</form>
+</body>
+</html>
